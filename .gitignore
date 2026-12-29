@@ -33,3 +33,7 @@ yarn-error.log*
 /storybook-static
 /visual/test-results
 /visual/report
+
+# personal editor and assistant settings
+/.vscode
+/.claude

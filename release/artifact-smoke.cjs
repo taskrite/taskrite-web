@@ -117,7 +117,7 @@ async function verifyArtifact(directory = process.argv[2] || process.env.BUILD_P
     for (const route of ['/login', '/dashboard', '/register', '/customer-portal/artifact-smoke']) {
       await page.goto(base + route);
       const mounted = route.startsWith('/customer-portal/')
-        ? page.getByText('Artifact Smoke Customer', { exact: true }).first()
+        ? page.getByRole('banner').getByText('Artifact Smoke Customer')
         : route === '/register' && expected.deploymentMode === 'SaaS'
           ? page.locator('#workspaceName')
           : page.locator('#login-username');
