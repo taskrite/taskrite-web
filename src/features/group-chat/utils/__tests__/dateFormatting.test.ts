@@ -4,7 +4,7 @@ describe('group chat date formatting helpers', () => {
   const now = new Date('2026-09-11T12:00:00.000Z');
 
   it('compares calendar days', () => {
-    expect(isSameCalendarDay('2026-09-11T01:00:00.000Z', now)).toBe(true);
+    expect(isSameCalendarDay(new Date(2026, 8, 11, 0, 5), new Date(2026, 8, 11, 23, 55))).toBe(true);
     expect(isSameCalendarDay('2026-09-09T12:00:00.000Z', now)).toBe(false);
   });
 
