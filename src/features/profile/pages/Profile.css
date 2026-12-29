@@ -1,0 +1,115 @@
+.profile-page {
+  min-inline-size: 0;
+}
+.profile-page :is(h1, h2, h3, dt, dd, p, .profile-wrap),
+.profile-dialog :is(h2, dd, p) {
+  overflow-wrap: anywhere;
+}
+.profile-page .profile-identity-panel > div:first-child {
+  align-items: flex-start;
+}
+.profile-page .profile-scope-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.profile-page .profile-scope-summary > span {
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+.profile-page .profile-scope-summary strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.profile-page .profile-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+}
+.profile-page .profile-metrics > div {
+  overflow-wrap: anywhere;
+}
+.profile-page .profile-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.875rem;
+}
+.profile-page .profile-columns > *,
+.profile-page .profile-metrics > * {
+  min-inline-size: 0;
+}
+.profile-page .profile-section-heading > div:first-child {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+.profile-page .profile-section-heading button {
+  block-size: auto;
+  min-block-size: 2.25rem;
+  padding-block: 0.4rem;
+  white-space: normal;
+}
+.profile-actions,
+.profile-alert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.profile-alert {
+  padding: 0.75rem;
+  border: 1px solid var(--tr-color-border);
+  margin-block-end: 0.75rem;
+  border-radius: 0.5rem;
+}
+.profile-field-error {
+  margin-block-start: 0.25rem;
+  display: block;
+  color: var(--tr-status-danger-text, #b91c1c);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.profile-page button,
+.profile-dialog button {
+  max-inline-size: 100%;
+}
+.profile-page .profile-avatar-action > span:first-child {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.profile-dialog input,
+.profile-dialog textarea {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.profile-dialog button,
+.profile-page .profile-actions button {
+  min-block-size: 2.25rem;
+  block-size: auto;
+  padding-block: 0.4rem;
+  white-space: normal;
+}
+.profile-page :is(button, select, a):focus-visible,
+.profile-dialog :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--tr-color-accent, #2563eb);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .profile-page .profile-avatar-action {
+    inline-size: min(3.5rem, 72px);
+    block-size: min(3.5rem, 72px);
+  }
+  .profile-page .profile-identity-panel > div:first-child > div:first-child {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .profile-page .profile-identity-panel > div:first-child {
+    gap: 0.75rem;
+  }
+  .profile-page .profile-scope-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 360px) {
+  .profile-page .profile-identity-panel > div:first-child > div:first-child {
+    flex-direction: column;
+  }
+}

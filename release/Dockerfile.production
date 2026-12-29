@@ -1,0 +1,27 @@
+# Context: frontend root. No backend or public-site source checkout is required.
+FROM node:22-alpine AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+COPY .npmrc ./
+RUN npm ci
+
+COPY . .
+
+ARG VITE_API_BASE_URL=https://api.example.com
+ARG VITE_DEPLOYMENT_MODE=SaaS
+
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ENV VITE_DEPLOYMENT_MODE=$VITE_DEPLOYMENT_MODE
+# The Vite build can approach Node's default heap limit on a small build host. Build stage only; the nginx runtime image is unaffected.
+ENV NODE_OPTIONS=--max-old-space-size=4096
+
+RUN npm run build
+
+FROM nginx:alpine
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/build /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

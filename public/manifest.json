@@ -1,0 +1,48 @@
+{
+  "id": "/",
+  "short_name": "TaskRite",
+  "name": "TaskRite | Task Management and Teamwork",
+  "description": "One workspace for task management, sprint planning and team chat.",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/taskrite-icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/taskrite-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#4f46e5",
+  "background_color": "#ffffff",
+  "categories": ["productivity", "business"],
+  "shortcuts": [
+    {
+      "name": "New task",
+      "short_name": "New task",
+      "url": "/crm/task-management?newTask=1",
+      "icons": [{ "src": "/taskrite-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Chat",
+      "short_name": "Chat",
+      "url": "/crm/chat",
+      "icons": [{ "src": "/taskrite-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "url": "/crm/calendar",
+      "icons": [{ "src": "/taskrite-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

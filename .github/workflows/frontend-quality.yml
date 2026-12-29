@@ -1,0 +1,143 @@
+name: Frontend Quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so the lint gate can diff against the pull request base.
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Infrastructure configuration regression
+        run: npm run infrastructure:test
+
+      - name: Synthetic login fixture policy (offline; not E2E acceptance)
+        run: node test-infrastructure/isolation/runner.cjs launch-readiness-policy
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint and format changed code
+        if: github.event_name == 'pull_request'
+        run: npm run lint:changed
+        env:
+          LINT_BASE_REF: origin/${{ github.base_ref }}
+
+      - name: Unit tests
+        run: npm run test:ci
+        env:
+          CI: true
+
+      - name: Test isolation negative and ownership checks
+        run: npm run test:isolation
+
+      - name: Preserve test output of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-${{ matrix.os }}
+          path: .tmp/test-runs/*/output.log
+          # .tmp counts as hidden, and hidden files are skipped by default.
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Release configuration regression (offline)
+        run: npm run release:test
+
+      - name: Release configuration check
+        run: npm run release:check
+        env:
+          VITE_API_BASE_URL: ${{ vars.TASKRITE_RELEASE_API_URL || 'https://api.example.com' }}
+          VITE_DEPLOYMENT_MODE: ${{ vars.TASKRITE_RELEASE_MODE || 'SaaS' }}
+
+      - name: Production build
+        run: npm run build
+        env:
+          CI: false
+          VITE_API_BASE_URL: ${{ vars.TASKRITE_RELEASE_API_URL || 'https://api.example.com' }}
+          VITE_DEPLOYMENT_MODE: ${{ vars.TASKRITE_RELEASE_MODE || 'SaaS' }}
+
+      - name: Startup bundle budget
+        run: npm run build:budget
+
+      - name: Verify Vite graph and artifact SHA256 integrity
+        run: npm run release:verify
+        env:
+          VITE_API_BASE_URL: ${{ vars.TASKRITE_RELEASE_API_URL || 'https://api.example.com' }}
+          VITE_DEPLOYMENT_MODE: ${{ vars.TASKRITE_RELEASE_MODE || 'SaaS' }}
+
+      - name: Preserve actual platform build for isolated acceptance
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
+
+  artifact-smoke:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact-os: [windows-latest, ubuntu-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download unchanged platform artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ matrix.artifact-os }}
+          path: build/
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify actual artifact in a kernel network namespace
+        run: npm run release:smoke
+        env:
+          VITE_API_BASE_URL: ${{ vars.TASKRITE_RELEASE_API_URL || 'https://api.example.com' }}
+          VITE_DEPLOYMENT_MODE: ${{ vars.TASKRITE_RELEASE_MODE || 'SaaS' }}
+
+      - name: Preserve acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-${{ matrix.artifact-os }}
+          path: build/taskrite-release-acceptance.json
+          if-no-files-found: error

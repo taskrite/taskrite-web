@@ -1,0 +1,10 @@
+build/
+build-*/
+storybook-static/
+coverage/
+node_modules/
+.tmp/
+artifacts/
+public/
+package-lock.json
+src/i18n/locales/

@@ -1,0 +1,14 @@
+body[data-taskrite-auth-checking] > :not(#root):not([data-taskrite-auth-shield]),
+body[data-taskrite-auth-checking] > :not(#root):not([data-taskrite-auth-shield]) * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+[data-taskrite-auth-shield] {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}

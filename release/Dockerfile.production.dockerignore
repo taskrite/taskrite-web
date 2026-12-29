@@ -1,0 +1,14 @@
+# Keep host dependencies, artifacts, credentials and source checkouts out of COPY . .
+node_modules
+build
+dist
+.git
+.tmp
+.env
+.env.*
+!.env.production
+audit
+coverage
+test-results
+playwright-report
+npm-debug.log*

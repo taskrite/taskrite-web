@@ -1,0 +1,428 @@
+.nav-shell {
+  color: var(--tr-color-text-primary);
+  font-family: var(--tr-font-family-sans);
+}
+
+.navigation-header {
+  background: var(--tr-color-surface-primary);
+  border-color: var(--tr-color-border);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.sidebar-surface {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-sidebar);
+  border-color: var(--tr-color-border);
+}
+
+.app-workspace {
+  color: var(--tr-color-text-primary);
+  background-color: var(--tr-color-canvas);
+}
+
+.sidebar-product-selector {
+  border-color: var(--tr-color-divider);
+  background: var(--tr-color-sidebar);
+}
+
+.sidebar-workspace-switcher {
+  border: 1px solid transparent;
+  border-radius: var(--tr-radius-card);
+  color: var(--tr-color-text-primary);
+  background: transparent;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.sidebar-workspace-switcher:hover {
+  border-color: var(--tr-color-border);
+  background: var(--tr-color-surface-primary);
+}
+
+.sidebar-workspace-switcher:focus-visible {
+  outline: 2px solid var(--tr-color-accent);
+  outline-offset: 2px;
+}
+
+.sidebar-section-title {
+  min-height: 28px;
+  margin-top: var(--tr-space-2);
+  padding-top: var(--tr-space-1);
+  padding-bottom: var(--tr-space-1);
+  color: var(--tr-color-text-tertiary);
+  font-size: 12px;
+  font-weight: var(--tr-weight-semibold);
+}
+
+/* "01 Section ───": the number carries the accent, the rule runs to the edge. */
+.sidebar-section-number {
+  color: var(--tr-color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-section-rule {
+  flex: 1;
+  height: 1px;
+  margin-left: 4px;
+  background: var(--tr-color-divider);
+}
+
+.sidebar-section-count {
+  padding: 0 6px;
+  border: 1px solid var(--tr-color-border);
+  border-radius: 999px;
+  color: var(--tr-color-text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.sidebar-section-toggle {
+  min-height: 32px;
+  color: var(--tr-color-text-tertiary);
+  border-radius: var(--tr-radius-control);
+  font-size: 12px;
+  font-weight: var(--tr-weight-semibold);
+}
+
+.sidebar-section-toggle:hover {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-surface-hover);
+}
+
+.sidebar-section-toggle:focus-visible,
+.sidebar-nav-item:focus-visible {
+  outline: 2px solid var(--tr-color-accent);
+  outline-offset: 2px;
+}
+
+.sidebar-section-divider {
+  border-color: var(--tr-color-divider);
+}
+
+.sidebar-nav-item {
+  min-height: 38px;
+  border-radius: var(--tr-radius-control);
+  color: var(--tr-color-text-secondary);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.sidebar-nav-item:hover {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-surface-hover);
+}
+
+.sidebar-nav-item[aria-current='page'] {
+  color: var(--tr-color-accent);
+  background: var(--tr-color-surface-selected);
+  font-weight: var(--tr-weight-semibold);
+}
+
+.sidebar-nav-item[aria-current='page'] .sidebar-nav-icon {
+  color: var(--tr-color-accent);
+}
+
+.sidebar-nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sidebar-active-indicator {
+  background: var(--tr-color-accent);
+}
+
+.sidebar-nav-badge {
+  box-shadow: 0 0 0 2px var(--tr-color-sidebar);
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(100 116 139 / 45%) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--tr-radius-badge);
+  background: rgb(100 116 139 / 45%);
+}
+
+.nav-popover {
+  color: var(--tr-color-text-primary);
+  border: 1px solid var(--tr-color-border);
+  border-radius: var(--tr-radius-card);
+  background: var(--tr-color-surface-elevated);
+  box-shadow: var(--tr-shadow-popover);
+}
+
+.nav-popover-item {
+  display: flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+  width: 100%;
+  min-height: 40px;
+  border-radius: var(--tr-radius-control);
+  padding: var(--tr-space-2) var(--tr-space-3);
+  color: var(--tr-color-text-secondary);
+  text-align: left;
+  font-size: var(--tr-type-secondary);
+}
+
+.nav-popover-item:hover,
+.nav-popover-item:focus-visible {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-surface-hover);
+}
+
+.nav-popover-item[aria-current='true'] {
+  color: var(--tr-color-accent);
+  background: var(--tr-color-surface-selected);
+}
+
+.nav-notification-panel {
+  max-height: min(28rem, calc(100dvh - 64px));
+}
+
+.nav-popover :is(button, input):focus-visible,
+.nav-shell :is(button, a):focus-visible {
+  outline: 2px solid var(--tr-color-accent);
+  outline-offset: 2px;
+}
+
+.nav-shell button,
+.nav-popover button {
+  transition-property: background-color, color, border-color;
+  transition-duration: 140ms;
+}
+
+.nav-shell nav li button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-mobile-brand {
+  color: var(--tr-color-text-primary);
+  border-color: var(--tr-color-divider);
+}
+
+.sidebar-mobile-footer {
+  border-color: var(--tr-color-divider);
+  background: var(--tr-color-surface-primary);
+}
+
+.tr-shell-icon-button {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: var(--tr-radius-control);
+}
+
+.tr-shell-workspace-context {
+  max-width: 260px;
+  min-width: 0;
+  flex-shrink: 0;
+  color: var(--tr-color-text-secondary);
+  font-size: var(--tr-type-caption);
+}
+
+.tr-shell-workspace-context :is(span, strong) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tr-shell-workspace-context strong {
+  color: var(--tr-color-text-primary);
+}
+
+@media (max-width: 359px) {
+  .navigation-header > div {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .navigation-header-brand,
+  .navigation-header-actions {
+    flex: none;
+    gap: 4px;
+  }
+
+  .navigation-header-brand > img {
+    max-width: 40px;
+    max-height: 32px;
+  }
+
+  .navigation-header-brand > button,
+  .navigation-header-actions > button,
+  .navigation-header-actions > .relative > button {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .navigation-header-brand > button > svg,
+  .navigation-header-actions > button > svg,
+  .navigation-header-actions > .relative > button > svg {
+    max-width: 20px;
+    max-height: 20px;
+  }
+
+  .navigation-header-actions > .relative > button > :is(img, span:first-child) {
+    max-width: 24px;
+    max-height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-shell,
+  .nav-shell *,
+  .nav-popover * {
+    scroll-behavior: auto !important;
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Items that only belong in the profile menu on phones (the top bar has room for them on wider screens). */
+@media (min-width: 640px) {
+  .nav-popover-item.nav-popover-mobile-only {
+    display: none;
+  }
+}
+
+/* Desktop rail: the selected item is a "file tab" that opens into the page.
+   The rail's right edge is an inset shadow, so the active item's own background can cover it. */
+.sidebar-tabbed {
+  background: var(--tr-color-surface-primary);
+  box-shadow: inset -1px 0 0 var(--tr-color-border);
+}
+
+.sidebar-tabbed .sidebar-product-selector {
+  border-bottom: 0;
+  background: transparent;
+}
+
+.sidebar-tabbed .sidebar-workspace-switcher {
+  border-color: var(--tr-color-border);
+  background: var(--tr-color-surface-primary);
+}
+
+.sidebar-tabbed:not(.sidebar-compact) nav ul {
+  padding-right: 0;
+}
+
+.sidebar-tabbed:not(.sidebar-compact) .sidebar-nav-item {
+  width: calc(100% - 8px);
+}
+
+.sidebar-tabbed:not(.sidebar-compact) .sidebar-nav-item[aria-current='page'] {
+  width: 100%;
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-canvas);
+  border-radius: 9px 0 0 9px;
+  box-shadow:
+    inset 0 1px 0 var(--tr-color-border),
+    inset 0 -1px 0 var(--tr-color-border),
+    inset 1px 0 0 var(--tr-color-border);
+}
+
+.sidebar-tabbed.sidebar-compact .sidebar-nav-item[aria-current='page'] {
+  background: var(--tr-color-canvas);
+  box-shadow: inset 0 0 0 1px var(--tr-color-border);
+}
+
+.sidebar-footer {
+  border-color: var(--tr-color-divider);
+}
+
+.sidebar-footer-action {
+  color: var(--tr-color-text-secondary);
+}
+
+.sidebar-footer-action:hover {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-surface-hover);
+}
+
+.sidebar-mobile-footer .sidebar-footer-action {
+  border-color: var(--tr-color-divider);
+}
+
+/* Segmented controls (theme, language) in the mobile drawer. */
+.sidebar-segmented {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--tr-color-border);
+  border-radius: 10px;
+  background: var(--tr-color-surface-hover);
+}
+
+.sidebar-segment {
+  min-height: 36px;
+  border-radius: 7px;
+  color: var(--tr-color-text-secondary);
+  font-size: var(--tr-type-secondary);
+  font-weight: var(--tr-weight-semibold);
+  text-align: center;
+}
+
+.sidebar-segment[aria-pressed='true'] {
+  color: var(--tr-color-text-primary);
+  background: var(--tr-color-surface-primary);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 12%),
+    inset 0 0 0 1px var(--tr-color-border);
+}
+
+/* Avatars, their status dot and the department · role chip. */
+.tr-shell-avatar {
+  color: #ffffff;
+  background: #13254b;
+}
+
+.dark .tr-shell-avatar,
+[data-theme='dark'] .tr-shell-avatar {
+  background: #2b4a8f;
+}
+
+.tr-shell-avatar-button:hover {
+  background: var(--tr-color-surface-hover);
+}
+
+.tr-availability-dot {
+  box-shadow: 0 0 0 2px var(--tr-color-surface-primary);
+}
+
+.tr-shell-membership {
+  border-color: var(--tr-color-border);
+  color: var(--tr-color-text-secondary);
+  background: var(--tr-color-surface-hover);
+}
+
+/* Header: brand, a centred search and the actions sit on a three-column grid. */
+@media (min-width: 768px) {
+  .navigation-header-layout {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 520px) minmax(max-content, 1fr);
+    gap: 16px;
+  }
+
+  .navigation-header-layout > .navigation-header-actions {
+    justify-self: end;
+  }
+}

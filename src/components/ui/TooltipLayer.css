@@ -1,0 +1,35 @@
+.tr-tooltip {
+  position: fixed;
+  z-index: 2000;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--tr-shell-border, transparent);
+  background: var(--tr-shell-tooltip-bg, #0f172a);
+  color: var(--tr-shell-tooltip-text, #f8fafc);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--tr-shadow-popover, 0 6px 18px rgb(15 23 42 / 0.18));
+  pointer-events: none;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  animation: tr-tooltip-in 120ms ease-out;
+}
+
+@keyframes tr-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-tooltip {
+    animation: none;
+  }
+}

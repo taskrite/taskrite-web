@@ -1,0 +1,20 @@
+@keyframes taskrite-typing-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taskrite-typing-dot {
+    animation: none !important;
+    opacity: 0.7;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,52 @@
+.tr-popover-menu {
+  position: fixed;
+  z-index: 1300;
+  min-width: 176px;
+  padding: 4px;
+  border: 1px solid var(--tr-color-border);
+  border-radius: 10px;
+  background: var(--tr-color-surface-elevated);
+  box-shadow:
+    0 8px 24px -6px rgb(15 23 42 / 0.18),
+    0 2px 6px rgb(15 23 42 / 0.06);
+}
+
+.tr-popover-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--tr-color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.tr-popover-menu__item:hover,
+.tr-popover-menu__item:focus-visible {
+  background: var(--tr-color-surface-hover);
+  outline: none;
+}
+
+.tr-popover-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--tr-color-accent);
+}
+
+.tr-popover-menu__item[data-tone='danger'] {
+  color: var(--tr-status-danger-text);
+}
+
+.tr-popover-menu__item[data-tone='danger']:hover,
+.tr-popover-menu__item[data-tone='danger']:focus-visible {
+  background: var(--tr-status-danger-background);
+}
+
+.tr-popover-menu__separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--tr-color-divider);
+}

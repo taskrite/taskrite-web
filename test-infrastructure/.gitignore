@@ -1,0 +1,4 @@
+# Keep test infrastructure source; exclude reproducible local outputs.
+**/bin/
+**/obj/
+**/__pycache__/

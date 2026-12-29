@@ -1,0 +1,484 @@
+.gitlab-workspace {
+  --gl-border: var(--tr-border-default, #e2e8f0);
+  --gl-muted: var(--tr-text-secondary, #64748b);
+  --gl-accent: var(--tr-color-accent, #2563eb);
+  --gl-surface: var(--tr-bg-surface, #fff);
+  --gl-layer: var(--tr-bg-surface-muted, #f8fafc);
+  --gl-text: var(--tr-text-primary, #0f172a);
+  color: var(--gl-text);
+}
+.gitlab-workspace[data-theme='dark'] {
+  color-scheme: dark;
+}
+.gitlab-workspace .gl-layout {
+  width: 100%;
+  min-width: 0;
+  gap: 20px;
+}
+.gitlab-workspace .gl-tabs {
+  gap: 4px;
+  border: 0;
+  border-bottom: 1px solid var(--gl-border);
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+.gitlab-workspace .gl-tabs button {
+  white-space: nowrap;
+  border-radius: 0;
+  padding: 12px 16px;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--gl-muted);
+}
+.gitlab-workspace .gl-tabs button[aria-current='page'] {
+  border-bottom-color: var(--gl-accent);
+  color: var(--gl-accent);
+}
+.gitlab-workspace button:focus-visible,
+.gitlab-workspace a:focus-visible {
+  outline: 2px solid var(--gl-accent);
+  outline-offset: 3px;
+}
+.gitlab-workspace .gl-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.gitlab-workspace .gl-metric {
+  text-align: left;
+  border: 1px solid var(--gl-border);
+  border-radius: var(--tr-radius-card, 12px);
+  padding: var(--tr-space-3, 12px) var(--tr-space-4, 16px);
+  min-width: 0;
+  background: var(--gl-surface);
+  color: var(--gl-text);
+}
+.gitlab-workspace .gl-metric strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  margin: 8px 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+.gitlab-workspace .gl-metric span {
+  display: block;
+  color: var(--gl-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.gitlab-workspace .gl-metric:hover {
+  border-color: var(--gl-accent);
+}
+.gitlab-workspace .gl-empty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 28px 24px;
+  border: 0;
+  background: transparent;
+}
+.gitlab-workspace .gl-empty-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.gitlab-workspace .gl-empty h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.gitlab-workspace .gl-empty p {
+  font-size: 13px;
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0;
+}
+.gitlab-workspace .gl-queue {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.gitlab-workspace .gl-queue th {
+  text-align: left;
+  color: var(--gl-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: var(--tr-space-2, 8px) var(--tr-space-3, 12px);
+  background: var(--gl-layer);
+}
+.gitlab-workspace .gl-queue td {
+  padding: 14px 12px;
+  border-top: 1px solid var(--gl-border);
+  vertical-align: middle;
+}
+.gitlab-workspace .gl-queue tbody tr:hover {
+  background: var(--tr-bg-surface-hover, var(--gl-layer));
+}
+.gitlab-workspace .gl-queue .gl-title {
+  display: block;
+  font-weight: 600;
+  text-align: left;
+  max-width: 420px;
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+.gitlab-workspace .gl-queue small {
+  color: var(--gl-muted);
+  font-size: 11px;
+}
+.gitlab-workspace .gl-filterbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(130px, 1fr));
+  gap: 8px;
+}
+.gitlab-workspace .gl-filterbar input,
+.gitlab-workspace .gl-filterbar select {
+  min-width: 0;
+  padding: 9px 12px;
+}
+.gitlab-workspace .gl-pipeline-list {
+  max-height: 680px;
+  overflow: auto;
+  align-self: start;
+}
+.gitlab-workspace .gl-log {
+  background: #0b1220;
+  color: #cbd5e1;
+  max-height: 440px;
+  overflow: auto;
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  padding: 16px;
+  white-space: pre;
+  tab-size: 4;
+}
+.gitlab-workspace,
+.gitlab-workspace .gl-layout > *,
+.gl-pipeline-grid > *,
+.gl-pipeline-detail > *,
+.gl-trace,
+.gl-log {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.gitlab-workspace .gl-pipeline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.gitlab-workspace .gl-pipeline-list {
+  max-block-size: 24rem;
+}
+.gitlab-workspace .gl-pipeline-detail {
+  overflow-wrap: anywhere;
+}
+.gitlab-workspace .gl-pipeline-back {
+  display: inline-flex;
+}
+.gitlab-workspace .gl-pipeline-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.gitlab-workspace .gl-pipeline-facts dt {
+  color: var(--gl-muted);
+  font-size: 0.75rem;
+}
+.gitlab-workspace .gl-pipeline-facts dd {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.gitlab-workspace .gl-trace-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+}
+.gitlab-workspace .gl-trace-tools label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  gap: 0.25rem;
+}
+.gitlab-workspace .gl-trace-tools input {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.gitlab-workspace .gl-trace-tools :is(button, input),
+.gitlab-workspace .gl-pipeline-back {
+  border: 1px solid var(--gl-border);
+  background: var(--gl-surface);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  color: inherit;
+}
+.gitlab-workspace .gl-trace-tools button:disabled {
+  opacity: 0.55;
+}
+.gitlab-workspace .gl-trace-note {
+  padding: 0.25rem 0.75rem;
+  color: var(--gl-muted);
+  font-size: 0.8125rem;
+}
+.gitlab-workspace .gl-log {
+  inline-size: 100%;
+  overscroll-behavior-inline: contain;
+  font-size: 0.8125rem;
+}
+.gitlab-workspace .gl-log[data-wrap='true'] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gitlab-workspace .gl-log mark {
+  background: #fef08a;
+  color: #172033;
+}
+@media (min-width: 1150px) {
+  .gitlab-workspace .gl-pipeline-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  }
+  .gitlab-workspace .gl-pipeline-list,
+  .gitlab-workspace .gl-pipeline-detail {
+    max-block-size: min(72vh, 52rem);
+    overflow: auto;
+  }
+  .gitlab-workspace .gl-pipeline-back {
+    display: none;
+  }
+}
+@media (max-width: 1149px) {
+  .gitlab-workspace .gl-pipeline-grid[data-detail='true'] .gl-pipeline-list {
+    display: none;
+  }
+}
+.gitlab-workspace .gl-repositories article {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.gitlab-workspace .gl-metric strong {
+  margin-block: 0.125rem;
+  font-size: 1.375rem;
+}
+.gitlab-workspace .gl-filterbar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+.gitlab-workspace .gl-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gitlab-workspace .gl-filter-chips button {
+  border: 1px solid var(--gl-border);
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+}
+.gitlab-workspace .gl-filter-chips button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.gitlab-workspace .gl-queue {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+  .gitlab-workspace .gl-queue,
+  .gitlab-workspace .gl-queue tbody,
+  .gitlab-workspace .gl-queue tr {
+    display: block;
+    inline-size: 100%;
+  }
+  .gitlab-workspace .gl-queue thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .gitlab-workspace .gl-queue tbody tr {
+    padding: 0.75rem;
+    border-block-end: 1px solid var(--gl-border);
+  }
+  .gitlab-workspace .gl-queue td {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    border: 0;
+    white-space: normal;
+  }
+  .gitlab-workspace .gl-queue td::before {
+    content: attr(data-label);
+    color: var(--gl-muted);
+    font-size: 0.75rem;
+  }
+  .gitlab-workspace .gl-queue td:first-child {
+    display: block;
+    padding-block-end: 0.5rem;
+  }
+  .gitlab-workspace .gl-queue td:first-child::before {
+    content: none;
+  }
+  .gitlab-workspace .gl-queue .gl-status-badge,
+  .gitlab-workspace .gl-queue td button {
+    justify-self: start;
+  }
+}
+.gitlab-workspace .gl-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--gl-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+.gitlab-workspace .gl-notice[role='alert'] {
+  border-color: var(--tr-status-danger-border, #fecaca);
+  background: var(--tr-status-danger-background, #fef2f2);
+  color: var(--tr-status-danger-text, #b91c1c);
+}
+.gitlab-workspace .gl-status-badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid var(--tr-status-neutral-border, #cbd5e1);
+  border-radius: var(--tr-radius-badge, 999px);
+  padding: 2px 8px;
+  color: var(--tr-status-neutral-text, #475569);
+  background: var(--tr-status-neutral-background, #f1f5f9);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: var(--tr-weight-semibold, 600);
+  overflow-wrap: anywhere;
+}
+.gitlab-workspace .gl-status-badge[data-tone='info'] {
+  border-color: var(--tr-status-information-border, #bfdbfe);
+  color: var(--tr-status-information-text, #1d4ed8);
+  background: var(--tr-status-information-background, #eff6ff);
+}
+.gitlab-workspace .gl-status-badge[data-tone='success'] {
+  border-color: var(--tr-status-success-border, #a7f3d0);
+  color: var(--tr-status-success-text, #047857);
+  background: var(--tr-status-success-background, #ecfdf5);
+}
+.gitlab-workspace .gl-status-badge[data-tone='warning'] {
+  border-color: var(--tr-status-warning-border, #fcd34d);
+  color: var(--tr-status-warning-text, #92400e);
+  background: var(--tr-status-warning-background, #fffbeb);
+}
+.gitlab-workspace .gl-status-badge[data-tone='danger'] {
+  border-color: var(--tr-status-danger-border, #fecaca);
+  color: var(--tr-status-danger-text, #b91c1c);
+  background: var(--tr-status-danger-background, #fef2f2);
+}
+.gitlab-workspace .gl-repositories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
+@media (min-width: 1280px) {
+  .gitlab-workspace .gl-overview {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+}
+@media (max-width: 640px) {
+  .gitlab-workspace .gl-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .gitlab-workspace .gl-metric {
+    padding: 12px;
+  }
+  .gitlab-workspace .gl-filterbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gitlab-workspace .gl-filterbar input {
+    grid-column: 1/-1;
+  }
+  .gitlab-workspace .gl-empty {
+    padding: 20px 12px;
+    align-items: flex-start;
+  }
+  .gitlab-workspace .gl-tabs button {
+    padding: 12px;
+  }
+}
+.gitlab-workspace :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--gl-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gitlab-workspace *,
+  .gitlab-workspace *::before,
+  .gitlab-workspace *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Detail actions: one primary style plus an outlined danger action (no saturated green/red blocks). */
+.gitlab-workspace .gl-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.gitlab-workspace .gl-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.gitlab-workspace .gl-action-primary {
+  background: var(--tr-accent-primary, #2563eb);
+  color: #fff;
+}
+.gitlab-workspace .gl-action-primary:not(:disabled):hover {
+  background: var(--tr-accent-primary-hover, #1d4ed8);
+}
+.gitlab-workspace .gl-action-danger {
+  border-color: var(--tr-status-danger-border, #fecaca);
+  background: var(--tr-bg-surface, #fff);
+  color: var(--tr-status-danger-text, #b91c1c);
+}
+.gitlab-workspace .gl-action-danger:not(:disabled):hover {
+  background: var(--tr-status-danger-background, #fef2f2);
+}
+.gitlab-workspace .gl-action:focus-visible {
+  outline: 2px solid var(--tr-accent-primary, #2563eb);
+  outline-offset: 2px;
+}
+/* Queue: status badges and the row action never break mid-word. */
+.gitlab-workspace .gl-status-badge {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.gitlab-workspace .gl-queue td:last-child button {
+  white-space: nowrap;
+}

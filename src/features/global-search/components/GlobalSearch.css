@@ -1,0 +1,13 @@
+.command-center :is(button, input):focus-visible {
+  outline: 2px solid var(--tr-color-accent, #2563eb);
+  outline-offset: 2px;
+}
+.command-center [role='option'] {
+  scroll-margin-block: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .command-center * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

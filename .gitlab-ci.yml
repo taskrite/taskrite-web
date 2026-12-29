@@ -1,0 +1,25 @@
+stages:
+  - quality
+
+# Typecheck, the "new code must be clean" gate and the startup bundle budget: ESLint on lines the merge request changes and
+# Prettier on files it adds. The full test/release pipeline lives in .github/workflows/frontend-quality.yml.
+frontend_lint_changed:
+  stage: quality
+  image: node:22
+  variables:
+    GIT_DEPTH: 0
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run typecheck
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - LINT_BASE_REF="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" npm run lint:changed
+    - VITE_API_BASE_URL=https://api.example.com VITE_DEPLOYMENT_MODE=SaaS npm run build
+    - npm run build:budget
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

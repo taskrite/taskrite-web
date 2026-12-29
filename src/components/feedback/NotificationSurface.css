@@ -1,0 +1,106 @@
+.notification-tray {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  max-height: 28dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.notification-tray-floating {
+  position: fixed;
+  z-index: 60;
+  /* Bottom corner: never covers the top bar (create, search, notifications, profile). */
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  max-height: min(60dvh, 28rem);
+  width: min(24rem, calc(100vw - 20px));
+  padding: 4px;
+}
+
+.notification-overflow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--tr-color-border, #e2e8f0);
+  border-radius: var(--tr-radius-md, 8px);
+  background: var(--tr-color-surface-primary, #fff);
+  color: var(--tr-color-text-secondary, #475569);
+  font-size: 12px;
+  box-shadow: var(--tr-shadow-card, none);
+}
+.notification-overflow button {
+  font-weight: 600;
+  color: var(--tr-color-accent, #2563eb);
+}
+
+.notification-tray-docked {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  background: var(--tr-bg-surface, white);
+  border-bottom: 1px solid var(--tr-border-default, #e2e8f0);
+}
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--notification-border);
+  border-radius: 0.5rem;
+  color: var(--notification-text);
+  background: var(--notification-background);
+  font-size: 0.875rem;
+}
+
+.notification-card[data-tone='success'] {
+  --notification-text: var(--tr-status-success-text);
+  --notification-border: var(--tr-status-success-border);
+  --notification-background: var(--tr-status-success-background);
+}
+.notification-card[data-tone='error'] {
+  --notification-text: var(--tr-status-danger-text);
+  --notification-border: var(--tr-status-danger-border);
+  --notification-background: var(--tr-status-danger-background);
+}
+.notification-card[data-tone='warning'] {
+  --notification-text: var(--tr-status-warning-text);
+  --notification-border: var(--tr-status-warning-border);
+  --notification-background: var(--tr-status-warning-background);
+}
+.notification-card[data-tone='info'] {
+  --notification-text: var(--tr-status-information-text);
+  --notification-border: var(--tr-status-information-border);
+  --notification-background: var(--tr-status-information-background);
+}
+.notification-card > svg {
+  flex: none;
+}
+.notification-card-message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notification-dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 0.25rem;
+}
+.notification-action {
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+  max-width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+}
+.notification-card :is(button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}

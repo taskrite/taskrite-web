@@ -1,0 +1,9 @@
+{
+  "frontend": { "mode": "owned-node", "script": "node_modules/jest/bin/jest.js" },
+  "release-policy": { "mode": "offline", "script": "../../release/config.test.cjs" },
+  "launch-readiness-policy": { "mode": "offline", "script": "../launch-readiness/policy.test.cjs" },
+  "infrastructure-policy": { "mode": "offline", "script": "../infrastructure.test.cjs" },
+  "isolation": { "mode": "owned-node", "script": "self-test.cjs" },
+  "browser": { "mode": "offline", "native": true },
+  "signalr": { "mode": "offline", "native": true }
+}

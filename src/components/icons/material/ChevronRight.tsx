@@ -1,0 +1,4 @@
+// Material Icons artwork (Apache-2.0), generated from @mui/icons-material path data.
+import { createIcon } from '../createIcon';
+
+export default createIcon('ChevronRight', <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />);

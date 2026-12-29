@@ -1,0 +1,207 @@
+/* Shared administration density; deliberately scoped to the two directories. */
+.enterprise-admin {
+  font-size: var(--tr-font-body);
+}
+.enterprise-admin .enterprise-surface {
+  border-radius: var(--tr-radius-md);
+  box-shadow: none;
+}
+.enterprise-admin .admin-workspace {
+  display: grid;
+  gap: var(--tr-space-4);
+  margin-top: var(--tr-space-4);
+  min-width: 0;
+}
+.enterprise-admin .admin-workspace.admin-entity-page {
+  margin-top: 0;
+}
+.enterprise-admin .admin-directory {
+  min-width: 0;
+  overflow: hidden;
+}
+.enterprise-admin .admin-directory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.enterprise-admin .admin-directory-controls > input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: var(--tr-control-height);
+}
+.enterprise-admin .admin-directory-controls > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.enterprise-admin .admin-directory-list {
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.enterprise-admin .admin-directory-heading,
+.enterprise-admin .admin-directory-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) minmax(120px, 1.3fr) minmax(70px, 0.6fr) minmax(90px, 0.8fr) minmax(
+      120px,
+      1fr
+    );
+  gap: 16px;
+  align-items: center;
+}
+.enterprise-admin .admin-directory-heading {
+  padding: 8px 12px;
+  font-size: var(--tr-font-label);
+  color: var(--tr-text-secondary);
+  background: var(--tr-bg-surface-muted);
+  border-bottom: 1px solid var(--tr-border-default);
+}
+.enterprise-admin .admin-directory-row {
+  width: 100%;
+  min-height: var(--tr-row-height);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--tr-border-default);
+  border-radius: 0;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.enterprise-admin .admin-directory-row:last-child {
+  border-bottom: 0;
+}
+.enterprise-admin .admin-directory-row > * {
+  min-width: 0;
+}
+.enterprise-admin .department-directory :is(.admin-directory-heading, .admin-directory-row) {
+  grid-template-columns: minmax(160px, 1.8fr) minmax(90px, 1fr) minmax(100px, 1fr) 70px minmax(100px, 1fr) minmax(
+      90px,
+      0.8fr
+    );
+}
+.enterprise-admin .admin-directory-row[aria-current='true'] {
+  background: color-mix(in srgb, var(--tr-accent-primary) 9%, var(--tr-bg-surface));
+  box-shadow: inset 3px 0 var(--tr-accent-primary);
+}
+.enterprise-admin .admin-directory-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--tr-text-secondary);
+}
+.enterprise-admin .admin-detail {
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+.enterprise-admin .admin-detail-header {
+  padding: 16px 20px;
+}
+.enterprise-admin .admin-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 24px;
+}
+.enterprise-admin .admin-overview > section {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.enterprise-admin .admin-overview > section + section {
+  padding-left: 24px;
+  border-left: 1px solid var(--tr-border-default);
+}
+.enterprise-admin .admin-info-field {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.enterprise-admin .admin-info-field > div:first-child {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--tr-text-secondary);
+}
+.enterprise-admin .admin-info-field > div + div {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.enterprise-admin :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--tr-accent-primary);
+  outline-offset: 2px;
+}
+.enterprise-admin .admin-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 8px;
+  color: var(--tr-accent-primary);
+  font-size: 13px;
+}
+@media (min-width: 1024px) {
+  .enterprise-admin .admin-directory-row small.lg\:hidden {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .enterprise-admin .admin-directory-heading {
+    display: none;
+  }
+  .enterprise-admin .department-directory .admin-directory-row {
+    grid-template-columns: minmax(140px, 2fr) minmax(100px, 1fr) minmax(70px, 0.6fr);
+  }
+  .enterprise-admin .admin-directory-row {
+    grid-template-columns: minmax(140px, 2fr) minmax(100px, 1fr) minmax(70px, 0.6fr);
+    gap: 8px 12px;
+  }
+  .enterprise-admin .admin-directory-row > :nth-child(n + 4) {
+    font-size: 12px;
+  }
+  .enterprise-admin .admin-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .enterprise-admin .admin-overview > section + section {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--tr-border-default);
+  }
+}
+@media (max-width: 767px) {
+  .enterprise-admin .admin-directory-row {
+    grid-template-columns: minmax(0, 1fr) minmax(80px, auto);
+    gap: 8px 16px;
+    padding: 12px;
+  }
+  .enterprise-admin .department-directory .admin-directory-row {
+    grid-template-columns: minmax(0, 1fr) minmax(80px, auto);
+  }
+  .enterprise-admin .admin-directory-row > :first-child {
+    grid-column: 1 / -1;
+  }
+  .enterprise-admin .admin-directory-list {
+    max-height: none;
+  }
+  .enterprise-admin .admin-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    color: var(--tr-accent-primary);
+    font-size: 13px;
+  }
+  .enterprise-admin :is(button, a) {
+    min-height: 40px;
+  }
+  .enterprise-admin :is(input, select) {
+    min-height: 40px;
+  }
+  .enterprise-admin .admin-detail-header {
+    padding: 12px 16px;
+  }
+}
