@@ -9,11 +9,10 @@ type Activity = DashboardData['recentActivities'][number];
 const activity = (values: Partial<Activity>) =>
   ({ id: '1', type: 'task_updated', title: 'Release', user: 'Anna', time: '', ...values }) as Activity;
 
-test('greets by the time of day in the business time zone', () => {
-  // Turkey is three hours ahead of UTC.
-  expect(buildPageCopy('en', 'Anna', new Date('2026-03-10T08:59:00Z')).greeting).toBe('Good morning, Anna');
-  expect(buildPageCopy('en', '', new Date('2026-03-10T09:00:00Z')).greeting).toBe('Good afternoon');
-  expect(buildPageCopy('tr', '', new Date('2026-03-10T15:00:00Z')).greeting).toBe('İyi akşamlar');
+test('greets by the time of day on the device', () => {
+  expect(buildPageCopy('en', 'Anna', new Date(2026, 2, 10, 11, 59)).greeting).toBe('Good morning, Anna');
+  expect(buildPageCopy('en', '', new Date(2026, 2, 10, 12, 0)).greeting).toBe('Good afternoon');
+  expect(buildPageCopy('tr', '', new Date(2026, 2, 10, 18, 0)).greeting).toBe('İyi akşamlar');
 });
 
 test('the status line only names what is known and needs attention', () => {

@@ -27,9 +27,9 @@ test('backend signals are authoritative despite contradictory labels and browser
 test('missing backend signals do not become guessed risk facts', () => {
   expect(deliverySignals(item({ remainingMinutes: -5 }))).toEqual(['onTrack']);
 });
-test('local dates respect the business timezone and invalid data has a safe fallback', () => {
+test('dates use the time zone of the device and invalid data has a safe fallback', () => {
   expect(deliveryDate('invalid', 'en')).toBe('—');
-  expect(deliveryDate('2026-11-08T23:30:00Z', 'en')).toContain('Nov 9');
+  expect(deliveryDate(new Date(2026, 10, 9, 0, 1).toISOString(), 'en')).toContain('Nov 9');
 });
 
 test('task lateness and outstanding ticket SLA breaches are distinct signals', () => {

@@ -10,8 +10,9 @@ it('shows a dash instead of an incomplete or invalid amount', () => {
   expect(formatMoney(0, 'USD', 'en')).toContain('USD');
 });
 
-it('dates payments in the business time zone', () => {
-  expect(formatPaymentDate('2026-01-02T23:30:00Z', 'en')).toBe('Jan 3, 2026');
+it('dates payments in the time zone of the device', () => {
+  expect(formatPaymentDate(new Date(2026, 0, 2, 23, 59).toISOString(), 'en')).toBe('Jan 2, 2026');
+  expect(formatPaymentDate(new Date(2026, 0, 3, 0, 1).toISOString(), 'en')).toBe('Jan 3, 2026');
   expect(formatPaymentDate('unknown', 'en')).toBe('—');
 });
 

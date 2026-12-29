@@ -31,8 +31,8 @@ describe('group chat message presentation', () => {
   });
 
   it('does not group across date boundaries', () => {
-    const previous = message({ id: '1', sentAt: '2026-01-01T20:59:00Z' });
-    const current = message({ id: '2', sentAt: '2026-01-01T21:01:00Z' });
+    const previous = message({ id: '1', sentAt: new Date(2026, 0, 1, 23, 59).toISOString() });
+    const current = message({ id: '2', sentAt: new Date(2026, 0, 2, 0, 1).toISOString() });
 
     expect(getMessageGroupingInfo(previous, current, null, groupingOptions)).toMatchObject({
       startsGroup: true,

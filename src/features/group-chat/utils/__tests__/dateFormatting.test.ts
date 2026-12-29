@@ -8,11 +8,12 @@ describe('group chat date formatting helpers', () => {
     expect(isSameCalendarDay('2026-09-09T12:00:00.000Z', now)).toBe(false);
   });
 
-  it('uses Turkey midnight for day dividers and relative labels', () => {
-    const midnight = new Date('2026-11-04T21:30:00Z');
-    expect(isSameCalendarDay('2026-11-05T00:15:00+03:00', midnight)).toBe(true);
-    expect(isSameCalendarDay('2026-11-04T23:59:00+03:00', midnight)).toBe(false);
-    expect(formatMessageDayLabel('2026-11-04T23:59:00+03:00', 'en', midnight)).toBe('Yesterday');
+  it('starts a new day at midnight on the device for day dividers and relative labels', () => {
+    const afterMidnight = new Date(2026, 10, 5, 0, 30);
+    const beforeMidnight = new Date(2026, 10, 4, 23, 59).toISOString();
+    expect(isSameCalendarDay(new Date(2026, 10, 5, 0, 15), afterMidnight)).toBe(true);
+    expect(isSameCalendarDay(beforeMidnight, afterMidnight)).toBe(false);
+    expect(formatMessageDayLabel(beforeMidnight, 'en', afterMidnight)).toBe('Yesterday');
     expect(isSameCalendarDay('invalid', 'invalid')).toBe(false);
   });
 
